@@ -175,7 +175,7 @@ const permission = {
 
 ## 五、接口权限兜底
 
-在请求拦截器中统一处理：
+在响应拦截器中统一处理：
 
 ```js
 axios.interceptors.response.use(
