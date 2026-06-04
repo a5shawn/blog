@@ -4,4 +4,10 @@
 
 ## 前端
 
-- [前端权限](./docs/frontend/frontend-permissions.md)
+### Common
+
+- [前端权限控制方案](./docs/frontend/common/前端权限控制方案.md)
+
+### Vue
+
+- [组件封装最佳实践](./docs/frontend/vue/组件封装最佳实践.md)
