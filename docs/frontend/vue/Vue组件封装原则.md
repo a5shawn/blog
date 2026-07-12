@@ -58,12 +58,12 @@ props: {
 
 ```js
 // ✅ 好：只通知，不决策
-emit('select', selectedItem)
+emit("select", selectedItem);
 
 // ❌ 不好：组件自己做决策，破坏了可复用性
-const result = await callSomeApi(item)
+const result = await callSomeApi(item);
 if (result.success) {
-  emit('update-list')
+  emit("update-list");
 }
 ```
 
@@ -73,10 +73,7 @@ Vue 3 支持多个 `v-model`，可以精确控制双向绑定：
 
 ```vue
 <template>
-  <SearchBox
-    v-model:keyword="keyword"
-    v-model:category="category"
-  />
+  <SearchBox v-model:keyword="keyword" v-model:category="category" />
 </template>
 ```
 
@@ -88,11 +85,11 @@ Slots 是组件封装中最容易被忽视的。好的组件在需要灵活渲�
 
 ### 三种插槽的用途
 
-| 类型 | 场景 |
-|------|------|
-| **默认插槽** | 组件主体内容可替换 |
-| **具名插槽** | 头部、尾部、空态、加载态等特定区域可自定义 |
-| **作用域插槽** | 把组件内部数据暴露出去，让父组件定制渲染 |
+| 类型           | 场景                                       |
+| -------------- | ------------------------------------------ |
+| **默认插槽**   | 组件主体内容可替换                         |
+| **具名插槽**   | 头部、尾部、空态、加载态等特定区域可自定义 |
+| **作用域插槽** | 把组件内部数据暴露出去，让父组件定制渲染   |
 
 ```vue
 <!-- <List> 组件不知道每项怎么展示，交给父组件 -->
@@ -140,8 +137,8 @@ Vue 3 的 composable 可以把组件内的逻辑抽成独立函数，组件本�
 ```vue
 <script setup>
 // 组件只负责"组装"——把数据和渲染粘起来
-const { data, loading, error, refresh } = useFetch('/api/list')
-const { visible, toggle } = useToggle()
+const { data, loading, error, refresh } = useFetch("/api/list");
+const { visible, toggle } = useToggle();
 </script>
 ```
 
@@ -151,11 +148,11 @@ const { visible, toggle } = useToggle()
 
 ## 六、值得注意的反面模式
 
-| 反面模式 | 问题 | 改进 |
-|----------|------|------|
-| **prop 透传多层** | A → B → C → D，改一个 prop 要动 4 个文件 | `provide / inject` 或 `v-bind="$attrs"` |
-| **组件内部发请求** | 通用组件耦合数据源，无法复用到不同页面 | 数据由父组件传入或通过 composable 注入 |
-| **组件做太多事** | 列表 + 表单 + 弹窗全在一个文件里 | 按职责拆分，每个组件只做一件事 |
+| 反面模式           | 问题                                     | 改进                                    |
+| ------------------ | ---------------------------------------- | --------------------------------------- |
+| **prop 透传多层**  | A → B → C → D，改一个 prop 要动 4 个文件 | `provide / inject` 或 `v-bind="$attrs"` |
+| **组件内部发请求** | 通用组件耦合数据源，无法复用到不同页面   | 数据由父组件传入或通过 composable 注入  |
+| **组件做太多事**   | 列表 + 表单 + 弹窗全在一个文件里         | 按职责拆分，每个组件只做一件事          |
 
 ---
 
@@ -177,8 +174,10 @@ const { visible, toggle } = useToggle()
 
 ```vue
 <script setup>
-function doSomething() { /* ... */ }
-defineExpose({ doSomething })
+function doSomething() {
+  /* ... */
+}
+defineExpose({ doSomething });
 </script>
 ```
 
